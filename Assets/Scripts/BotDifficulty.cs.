@@ -1,0 +1,52 @@
+using UnityEngine;
+
+public class BotDifficulty : MonoBehaviour
+{
+    public enum Difficulty
+    {
+        Easy,
+        Normal,
+        Hard
+    }
+
+    public Difficulty currentDifficulty = Difficulty.Normal;
+
+    public SimpleWaypointBot bot;
+
+    public void SetDifficulty(Difficulty difficulty)
+    {
+        currentDifficulty = difficulty;
+
+        if (bot == null)
+            bot = GetComponent<SimpleWaypointBot>();
+
+        if (bot == null)
+            return;
+
+        switch (currentDifficulty)
+        {
+            case Difficulty.Easy:
+                bot.acceleration = 12f;
+                bot.maxSpeed = 25f;
+                bot.turnSpeed = 2f;
+                break;
+
+            case Difficulty.Normal:
+                bot.acceleration = 18f;
+                bot.maxSpeed = 35f;
+                bot.turnSpeed = 3f;
+                break;
+
+            case Difficulty.Hard:
+                bot.acceleration = 25f;
+                bot.maxSpeed = 45f;
+                bot.turnSpeed = 4f;
+                break;
+        }
+    }
+
+    private void Start()
+    {
+        SetDifficulty(currentDifficulty);
+    }
+}
