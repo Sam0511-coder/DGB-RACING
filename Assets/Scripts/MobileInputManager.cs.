@@ -1,0 +1,83 @@
+using UnityEngine;
+
+public class MobileInputManager : MonoBehaviour
+{
+    [Header("References")]
+    public CarController car;
+    public NitroSystem nitro;
+    public DriftSystem drift;
+
+    private bool gasPressed;
+    private bool reversePressed;
+    private bool brakePressed;
+    private bool leftPressed;
+    private bool rightPressed;
+    private bool driftPressed;
+
+    private void Update()
+    {
+        if (car == null)
+            return;
+
+        float throttle = 0f;
+        float steering = 0f;
+
+        if (gasPressed)
+            throttle = 1f;
+        else if (reversePressed)
+            throttle = -1f;
+
+        if (leftPressed)
+            steering = -1f;
+        else if (rightPressed)
+            steering = 1f;
+
+        car.SetThrottle(throttle);
+        car.SetSteering(steering);
+        car.SetBrake(brakePressed);
+
+        if (drift != null)
+        {
+            if (driftPressed && !drift.IsDrifting)
+                drift.StartDrift();
+            else if (!driftPressed && drift.IsDrifting)
+                drift.StopDrift();
+        }
+    }
+
+    public void SetGas(bool value)
+    {
+        gasPressed = value;
+    }
+
+    public void SetReverse(bool value)
+    {
+        reversePressed = value;
+    }
+
+    public void SetBrake(bool value)
+    {
+        brakePressed = value;
+    }
+
+    public void SetLeft(bool value)
+    {
+        leftPressed = value;
+    }
+
+    public void SetRight(bool value)
+    {
+        rightPressed = value;
+    }
+
+    public void SetDrift(bool value)
+    {
+        driftPressed = value;
+    }
+
+    public void ActivateNitro()
+    {
+        if (nitro != null)
+            nitro.ActivateNitro();
+    }
+}
