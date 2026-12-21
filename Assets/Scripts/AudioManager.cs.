@@ -1,0 +1,78 @@
+using UnityEngine;
+
+public class AudioManager : MonoBehaviour
+{
+    public static AudioManager Instance;
+
+    [Header("Audio Sources")]
+    public AudioSource musicSource;
+    public AudioSource engineSource;
+    public AudioSource effectsSource;
+
+    [Header("Sound Effects")]
+    public AudioClip engineSound;
+    public AudioClip brakeSound;
+    public AudioClip driftSound;
+    public AudioClip crashSound;
+    public AudioClip nitroSound;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void Start()
+    {
+        if (engineSource != null && engineSound != null)
+        {
+            engineSource.clip = engineSound;
+            engineSource.loop = true;
+            engineSource.Play();
+        }
+    }
+
+    public void PlayBrake()
+    {
+        PlayEffect(brakeSound);
+    }
+
+    public void PlayDrift()
+    {
+        PlayEffect(driftSound);
+    }
+
+    public void PlayCrash()
+    {
+        PlayEffect(crashSound);
+    }
+
+    public void PlayNitro()
+    {
+        PlayEffect(nitroSound);
+    }
+
+    private void PlayEffect(AudioClip clip)
+    {
+        if (effectsSource != null && clip != null)
+            effectsSource.PlayOneShot(clip);
+    }
+
+    public void SetEnginePitch(float speed)
+    {
+        if (engineSource == null)
+            return;
+
+        engineSource.pitch = Mathf.Lerp(
+            0.8f,
+            2f,
+            Mathf.Clamp01(speed / 200f)
+        );
+    }
+}
