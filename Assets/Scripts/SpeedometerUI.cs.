@@ -1,0 +1,17 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class SpeedometerUI : MonoBehaviour
+{
+    public CarController car;
+    public Text speedText;
+
+    private void Update()
+    {
+        if (car == null || speedText == null)
+            return;
+
+        int speed = Mathf.RoundToInt(car.Speed);
+        speedText.text = speed + " KM/H";
+    }
+}
