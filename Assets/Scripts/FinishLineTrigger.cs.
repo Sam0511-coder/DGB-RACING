@@ -1,0 +1,17 @@
+using UnityEngine;
+
+public class FinishLineTrigger : MonoBehaviour
+{
+    public LapCounter lapCounter;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (lapCounter == null)
+            return;
+
+        if (other.CompareTag("Player"))
+        {
+            lapCounter.CrossFinishLine();
+        }
+    }
+}
