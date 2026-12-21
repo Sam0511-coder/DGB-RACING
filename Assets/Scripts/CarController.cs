@@ -19,7 +19,10 @@ public class CarController : MonoBehaviour
     private float steering;
     private bool braking;
 
-    public float Speed => rb.velocity.magnitude * 3.6f;
+    public float Speed
+    {
+        get { return rb.velocity.magnitude * 3.6f; }
+    }
 
     void Awake()
     {
@@ -30,9 +33,12 @@ public class CarController : MonoBehaviour
 
     void Update()
     {
-        throttle = Input.GetAxisRaw("Vertical");
-        steering = Input.GetAxisRaw("Horizontal");
-        braking = Input.GetKey(KeyCode.Space);
+        if (!Application.isMobilePlatform)
+        {
+            throttle = Input.GetAxisRaw("Vertical");
+            steering = Input.GetAxisRaw("Horizontal");
+            braking = Input.GetKey(KeyCode.Space);
+        }
     }
 
     void FixedUpdate()
@@ -41,16 +47,25 @@ public class CarController : MonoBehaviour
             transform.InverseTransformDirection(rb.velocity);
 
         if (throttle > 0f && Speed < maxSpeed)
-            rb.AddForce(transform.forward * throttle * acceleration,
+        {
+            rb.AddForce(
+                transform.forward * throttle * acceleration,
                 ForceMode.Acceleration);
+        }
 
         if (throttle < 0f)
-            rb.AddForce(transform.forward * throttle * reversePower,
+        {
+            rb.AddForce(
+                transform.forward * throttle * reversePower,
                 ForceMode.Acceleration);
+        }
 
-        if (braking)
-            rb.AddForce(-rb.velocity.normalized * brakePower,
+        if (braking && rb.velocity.sqrMagnitude > 0.1f)
+        {
+            rb.AddForce(
+                -rb.velocity.normalized * brakePower,
                 ForceMode.Acceleration);
+        }
 
         float speedFactor = Mathf.Clamp01(Speed / 10f);
 
@@ -59,11 +74,9 @@ public class CarController : MonoBehaviour
             speedFactor * Mathf.Sign(localVelocity.z),
             ForceMode.Acceleration);
 
-        Vector3 sideVelocity =
-            transform.right * localVelocity.x;
+        Vector3 sideVelocity = transform.right * localVelocity.x;
 
-        rb.AddForce(-sideVelocity * grip,
-            ForceMode.Acceleration);
+        rb.AddForce(-sideVelocity * grip, ForceMode.Acceleration);
     }
 
     public void SetThrottle(float value)
