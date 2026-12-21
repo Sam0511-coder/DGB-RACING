@@ -1,0 +1,60 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class LanguageManager : MonoBehaviour
+{
+    public static LanguageManager Instance;
+
+    public enum Language
+    {
+        Russian,
+        English,
+        Tajik
+    }
+
+    public Language currentLanguage = Language.Russian;
+
+    private Dictionary<string, string[]> translations =
+        new Dictionary<string, string[]>
+        {
+            { "play", new[] { "Играть", "Play", "Бозӣ" } },
+            { "garage", new[] { "Гараж", "Garage", "Гараж" } },
+            { "settings", new[] { "Настройки", "Settings", "Танзимот" } },
+            { "exit", new[] { "Выход", "Exit", "Баромад" } },
+            { "pause", new[] { "Пауза", "Pause", "Таваққуф" } },
+            { "resume", new[] { "Продолжить", "Resume", "Идома" } },
+            { "restart", new[] { "Заново", "Restart", "Аз нав" } },
+            { "speed", new[] { "Скорость", "Speed", "Суръат" } },
+            { "finish", new[] { "Финиш", "Finish", "Марра" } }
+        };
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        int savedLanguage = PlayerPrefs.GetInt("Language", 0);
+        currentLanguage = (Language)savedLanguage;
+    }
+
+    public void SetLanguage(Language language)
+    {
+        currentLanguage = language;
+        PlayerPrefs.SetInt("Language", (int)language);
+        PlayerPrefs.Save();
+    }
+
+    public string GetText(string key)
+    {
+        if (!translations.ContainsKey(key))
+            return key;
+
+        return translations[key][(int)currentLanguage];
+    }
+}
