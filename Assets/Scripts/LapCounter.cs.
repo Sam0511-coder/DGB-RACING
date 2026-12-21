@@ -1,0 +1,47 @@
+using UnityEngine;
+using UnityEngine.Events;
+
+public class LapCounter : MonoBehaviour
+{
+    public int totalLaps = 3;
+    public RaceManager raceManager;
+
+    public int CurrentLap { get; private set; } = 1;
+
+    public UnityEvent onLapCompleted;
+
+    private bool canCountLap = true;
+
+    public void CrossFinishLine()
+    {
+        if (!canCountLap || raceManager == null)
+            return;
+
+        if (raceManager.CurrentState != RaceManager.RaceState.Racing)
+            return;
+
+        canCountLap = false;
+        onLapCompleted?.Invoke();
+
+        if (CurrentLap >= totalLaps)
+        {
+            raceManager.FinishRace();
+            Debug.Log("All laps completed!");
+            return;
+        }
+
+        CurrentLap++;
+        Debug.Log("Lap: " + CurrentLap + "/" + totalLaps);
+    }
+
+    public void AllowNextLap()
+    {
+        canCountLap = true;
+    }
+
+    public void ResetLaps()
+    {
+        CurrentLap = 1;
+        canCountLap = true;
+    }
+}
