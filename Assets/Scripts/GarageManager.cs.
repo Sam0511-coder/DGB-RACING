@@ -1,0 +1,72 @@
+using UnityEngine;
+
+public class GarageManager : MonoBehaviour
+{
+    [Header("Car Selection")]
+    public GameObject[] availableCars;
+    public Transform carSpawnPoint;
+
+    private int selectedCarIndex = 0;
+    private GameObject currentCar;
+
+    private void Start()
+    {
+        ShowSelectedCar();
+    }
+
+    public void NextCar()
+    {
+        if (availableCars == null || availableCars.Length == 0)
+            return;
+
+        selectedCarIndex =
+            (selectedCarIndex + 1) % availableCars.Length;
+
+        ShowSelectedCar();
+    }
+
+    public void PreviousCar()
+    {
+        if (availableCars == null || availableCars.Length == 0)
+            return;
+
+        selectedCarIndex =
+            (selectedCarIndex - 1 + availableCars.Length)
+            % availableCars.Length;
+
+        ShowSelectedCar();
+    }
+
+    private void ShowSelectedCar()
+    {
+        if (availableCars == null ||
+            availableCars.Length == 0)
+            return;
+
+        if (currentCar != null)
+            Destroy(currentCar);
+
+        Vector3 position = carSpawnPoint != null
+            ? carSpawnPoint.position
+            : Vector3.zero;
+
+        Quaternion rotation = carSpawnPoint != null
+            ? carSpawnPoint.rotation
+            : Quaternion.identity;
+
+        currentCar = Instantiate(
+            availableCars[selectedCarIndex],
+            position,
+            rotation
+        );
+    }
+
+    public GameObject GetSelectedCar()
+    {
+        if (availableCars == null ||
+            availableCars.Length == 0)
+            return null;
+
+        return availableCars[selectedCarIndex];
+    }
+}
