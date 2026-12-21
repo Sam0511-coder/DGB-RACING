@@ -1,0 +1,41 @@
+using UnityEngine;
+
+public class CheckpointManager : MonoBehaviour
+{
+    public int totalCheckpoints = 5;
+
+    public int NextCheckpoint { get; private set; } = 0;
+
+    public bool AllCheckpointsPassed
+    {
+        get { return NextCheckpoint >= totalCheckpoints; }
+    }
+
+    public bool PassCheckpoint(int checkpointIndex)
+    {
+        if (checkpointIndex != NextCheckpoint)
+        {
+            Debug.Log("Wrong checkpoint order!");
+            return false;
+        }
+
+        NextCheckpoint++;
+
+        Debug.Log(
+            "Checkpoint: " + NextCheckpoint +
+            "/" + totalCheckpoints
+        );
+
+        return true;
+    }
+
+    public void ResetCheckpoints()
+    {
+        NextCheckpoint = 0;
+    }
+
+    public bool CanFinishRace()
+    {
+        return AllCheckpointsPassed;
+    }
+}
