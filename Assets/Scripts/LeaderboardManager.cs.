@@ -1,0 +1,47 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
+
+public class LeaderboardManager : MonoBehaviour
+{
+    [System.Serializable]
+    public class RacerResult
+    {
+        public string racerName;
+        public float finishTime;
+        public int position;
+    }
+
+    public List<RacerResult> results = new List<RacerResult>();
+
+    public void AddResult(string racerName, float finishTime)
+    {
+        if (string.IsNullOrWhiteSpace(racerName) || finishTime <= 0f)
+            return;
+
+        results.Add(new RacerResult
+        {
+            racerName = racerName,
+            finishTime = finishTime
+        });
+
+        UpdatePositions();
+    }
+
+    private void UpdatePositions()
+    {
+        results = results
+            .OrderBy(result => result.finishTime)
+            .ToList();
+
+        for (int i = 0; i < results.Count; i++)
+        {
+            results[i].position = i + 1;
+        }
+    }
+
+    public void ClearResults()
+    {
+        results.Clear();
+    }
+}
