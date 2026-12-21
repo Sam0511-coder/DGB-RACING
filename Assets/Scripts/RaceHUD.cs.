@@ -1,0 +1,45 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class RaceHUD : MonoBehaviour
+{
+    [Header("References")]
+    public RaceManager raceManager;
+    public LapCounter lapCounter;
+
+    [Header("UI Elements")]
+    public Text lapText;
+    public Text raceStatusText;
+
+    private void Update()
+    {
+        if (lapCounter != null && lapText != null)
+        {
+            lapText.text =
+                "LAP " + lapCounter.CurrentLap +
+                "/" + lapCounter.totalLaps;
+        }
+
+        if (raceManager != null && raceStatusText != null)
+        {
+            switch (raceManager.CurrentState)
+            {
+                case RaceManager.RaceState.Waiting:
+                    raceStatusText.text = "READY";
+                    break;
+
+                case RaceManager.RaceState.Countdown:
+                    raceStatusText.text = "GET READY!";
+                    break;
+
+                case RaceManager.RaceState.Racing:
+                    raceStatusText.text = "RACE!";
+                    break;
+
+                case RaceManager.RaceState.Finished:
+                    raceStatusText.text = "FINISHED!";
+                    break;
+            }
+        }
+    }
+}
