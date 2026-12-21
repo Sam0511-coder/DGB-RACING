@@ -1,0 +1,59 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody))]
+public class NitroSystem : MonoBehaviour
+{
+    public float nitroForce = 35f;
+    public float nitroDuration = 2f;
+    public float rechargeRate = 15f;
+
+    public float NitroAmount { get; private set; } = 100f;
+
+    private Rigidbody rb;
+    private bool nitroActive;
+    private float nitroTimer;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    private void Update()
+    {
+        if (nitroActive)
+        {
+            nitroTimer -= Time.deltaTime;
+
+            if (nitroTimer <= 0f)
+                nitroActive = false;
+        }
+        else
+        {
+            NitroAmount = Mathf.Min(
+                100f,
+                NitroAmount + rechargeRate * Time.deltaTime
+            );
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (nitroActive)
+        {
+            rb.AddForce(
+                transform.forward * nitroForce,
+                ForceMode.Acceleration
+            );
+        }
+    }
+
+    public void ActivateNitro()
+    {
+        if (nitroActive || NitroAmount < 25f)
+            return;
+
+        nitroActive = true;
+        nitroTimer = nitroDuration;
+        NitroAmount -= 25f;
+    }
+}
