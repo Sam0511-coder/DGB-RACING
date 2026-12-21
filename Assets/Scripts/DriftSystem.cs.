@@ -1,0 +1,39 @@
+using UnityEngine;
+
+public class DriftSystem : MonoBehaviour
+{
+    public CarController car;
+
+    [Header("Drift Settings")]
+    public float normalGrip = 5f;
+    public float driftGrip = 1.5f;
+
+    public bool IsDrifting { get; private set; }
+
+    private void Start()
+    {
+        if (car == null)
+            car = GetComponent<CarController>();
+
+        if (car != null)
+            normalGrip = car.grip;
+    }
+
+    public void StartDrift()
+    {
+        if (car == null)
+            return;
+
+        IsDrifting = true;
+        car.grip = driftGrip;
+    }
+
+    public void StopDrift()
+    {
+        if (car == null)
+            return;
+
+        IsDrifting = false;
+        car.grip = normalGrip;
+    }
+}
