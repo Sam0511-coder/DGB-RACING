@@ -1,0 +1,74 @@
+using UnityEngine;
+using UnityEngine.Events;
+
+public class RaceManager : MonoBehaviour
+{
+    public enum RaceState
+    {
+        Waiting,
+        Countdown,
+        Racing,
+        Finished
+    }
+
+    [Header("Race Settings")]
+    public int totalLaps = 3;
+    public float countdownDuration = 3f;
+
+    [Header("Events")]
+    public UnityEvent onRaceStarted;
+    public UnityEvent onRaceFinished;
+
+    public RaceState CurrentState { get; private set; }
+
+    private float countdownTimer;
+    private bool raceStarted;
+
+    private void Start()
+    {
+        CurrentState = RaceState.Waiting;
+    }
+
+    public void StartRace()
+    {
+        if (raceStarted)
+            return;
+
+        raceStarted = true;
+        CurrentState = RaceState.Countdown;
+        countdownTimer = countdownDuration;
+    }
+
+    private void Update()
+    {
+        if (CurrentState != RaceState.Countdown)
+            return;
+
+        countdownTimer -= Time.deltaTime;
+
+        if (countdownTimer <= 0f)
+        {
+            CurrentState = RaceState.Racing;
+            onRaceStarted?.Invoke();
+            Debug.Log("RACE STARTED!");
+        }
+    }
+
+    public void FinishRace()
+    {
+        if (CurrentState != RaceState.Racing)
+            return;
+
+        CurrentState = RaceState.Finished;
+        onRaceFinished?.Invoke();
+
+        Debug.Log("RACE FINISHED!");
+    }
+
+    public void RestartRace()
+    {
+        raceStarted = false;
+        CurrentState = RaceState.Waiting;
+        countdownTimer = 0f;
+    }
+}
