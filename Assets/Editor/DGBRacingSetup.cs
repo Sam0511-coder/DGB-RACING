@@ -57,8 +57,8 @@ public class DGBRacingSetup : EditorWindow
 
         Rigidbody rb = car.AddComponent<Rigidbody>();
         rb.mass = 1200;
-        rb.linearDamping = 0.5f;
-        rb.angularDamping = 2f;
+        rb.drag = 0.5f;
+        rb.angularDrag = 2f;
         rb.constraints = RigidbodyConstraints.FreezeRotationX |
                          RigidbodyConstraints.FreezeRotationZ;
 
